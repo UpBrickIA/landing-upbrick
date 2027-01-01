@@ -2,7 +2,6 @@ import { serverEnv } from "./env";
 
 /**
  * Netlify deploy adapter — ready, unused until NETLIFY_AUTH_TOKEN exists.
- * MCP config lives in /mcp.json (disabled).
  */
 export function netlifyConfigured() {
   return Boolean(serverEnv("NETLIFY_AUTH_TOKEN") || serverEnv("NETLIFY_ACCESS_TOKEN"));

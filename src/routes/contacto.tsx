@@ -1,17 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { InquiryForm } from "@/components/property/inquiry-form";
+import { useLanguage } from "@/lib/i18n";
 
 export const Route = createFileRoute("/contacto")({ component: ContactPage });
 
 function ContactPage() {
+  const { tx } = useLanguage();
   return (
     <section className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12">
       <div className="lg:col-span-6">
-        <p className="text-xs tracking-brand uppercase text-gold">Estudio</p>
-        <h1 className="mt-3 font-display text-title">Hablemos con calma</h1>
+        <p className="text-xs tracking-brand uppercase text-gold">{tx("Estudio", "Studio")}</p>
+        <h1 className="mt-3 font-display text-title">{tx("Hablemos con calma", "Let's talk")}</h1>
         <p className="mt-4 max-w-prose text-sm text-muted sm:text-base">
-          UpBrick trabaja con cita. Si busca una residencia de la colección —o algo que aún no
-          está en ella— deje un mensaje. Respondemos en horario de estudio, de lunes a viernes.
+          {tx(
+            "UpBrick trabaja con cita. Si busca una residencia de la colección —o algo que aún no está en ella— deje un mensaje. Respondemos en horario de estudio, de lunes a viernes.",
+            "UpBrick works by appointment. If you are looking for a residence in the collection—or something not listed yet—leave us a message. We reply during studio hours, Monday to Friday.",
+          )}
         </p>
 
         <div className="mt-12 grid gap-8 sm:grid-cols-2">
@@ -19,19 +23,19 @@ function ContactPage() {
             city="Madrid"
             line="Calle de Serrano, 44"
             detail="Salamanca"
-            hours="L–V · 10:00–19:00"
+            hours={tx("L–V · 10:00–19:00", "Mon–Fri · 10:00–19:00")}
           />
           <Office
             city="Barcelona"
             line="Provença, 286"
             detail="Eixample"
-            hours="L–V · 10:00–19:00"
+            hours={tx("L–V · 10:00–19:00", "Mon–Fri · 10:00–19:00")}
           />
           <Office
             city="Santiago"
             line="Alonso de Córdova, 5320"
             detail="Vitacura"
-            hours="L–V · 09:00–18:00"
+            hours={tx("L–V · 09:00–18:00", "Mon–Fri · 09:00–18:00")}
           />
         </div>
 
@@ -58,7 +62,9 @@ function ContactPage() {
             </dd>
           </div>
           <div>
-            <dt className="text-xs tracking-brand uppercase text-muted">Teléfono España</dt>
+            <dt className="text-xs tracking-brand uppercase text-muted">
+              {tx("Teléfono España", "Spain phone")}
+            </dt>
             <dd className="mt-1">
               <a className="text-paper hover:text-gold" href="tel:+34910000444">
                 +34 910 000 444

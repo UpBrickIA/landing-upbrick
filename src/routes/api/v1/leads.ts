@@ -21,7 +21,7 @@ export const Route = createFileRoute("/api/v1/leads")({
         if (!name || !email) {
           return json({ error: "invalid_lead", message: "name y email son obligatorios." }, 400);
         }
-        const lead = addLead({
+        const lead = await addLead({
           name,
           email,
           phone: body.phone ? String(body.phone) : undefined,

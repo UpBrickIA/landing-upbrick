@@ -10,17 +10,27 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ColaboradoresRouteImport } from './routes/colaboradores'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as FavoritosRouteImport } from './routes/favoritos'
+import { Route as InversionistasRouteImport } from './routes/inversionistas'
 import { Route as PropiedadIdRouteImport } from './routes/propiedad.$id'
 import { Route as ApiV1HealthRouteImport } from './routes/api/v1/health'
+import { Route as ApiV1InvestmentOpportunitiesRouteImport } from './routes/api/v1/investment-opportunities'
 import { Route as ApiV1LeadsRouteImport } from './routes/api/v1/leads'
 import { Route as ApiV1PropertiesRouteImport } from './routes/api/v1/properties'
+import { Route as InversionistasPropiedadIdRouteImport } from './routes/inversionistas/propiedad.$id'
+import { Route as ApiV1InvestmentOpportunitiesIdRouteImport } from './routes/api/v1/investment-opportunities.$id'
 import { Route as ApiV1PropertiesIdRouteImport } from './routes/api/v1/properties.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ColaboradoresRoute = ColaboradoresRouteImport.update({
+  id: '/colaboradores',
+  path: '/colaboradores',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactoRoute = ContactoRouteImport.update({
@@ -33,6 +43,11 @@ const FavoritosRoute = FavoritosRouteImport.update({
   path: '/favoritos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InversionistasRoute = InversionistasRouteImport.update({
+  id: '/inversionistas',
+  path: '/inversionistas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PropiedadIdRoute = PropiedadIdRouteImport.update({
   id: '/propiedad/$id',
   path: '/propiedad/$id',
@@ -43,6 +58,12 @@ const ApiV1HealthRoute = ApiV1HealthRouteImport.update({
   path: '/api/v1/health',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1InvestmentOpportunitiesRoute =
+  ApiV1InvestmentOpportunitiesRouteImport.update({
+    id: '/api/v1/investment-opportunities',
+    path: '/api/v1/investment-opportunities',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiV1LeadsRoute = ApiV1LeadsRouteImport.update({
   id: '/api/v1/leads',
   path: '/api/v1/leads',
@@ -53,6 +74,18 @@ const ApiV1PropertiesRoute = ApiV1PropertiesRouteImport.update({
   path: '/api/v1/properties',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InversionistasPropiedadIdRoute =
+  InversionistasPropiedadIdRouteImport.update({
+    id: '/propiedad/$id',
+    path: '/propiedad/$id',
+    getParentRoute: () => InversionistasRoute,
+  } as any)
+const ApiV1InvestmentOpportunitiesIdRoute =
+  ApiV1InvestmentOpportunitiesIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => ApiV1InvestmentOpportunitiesRoute,
+  } as any)
 const ApiV1PropertiesIdRoute = ApiV1PropertiesIdRouteImport.update({
   id: '/$id',
   path: '/$id',
@@ -61,74 +94,107 @@ const ApiV1PropertiesIdRoute = ApiV1PropertiesIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/colaboradores': typeof ColaboradoresRoute
   '/contacto': typeof ContactoRoute
   '/favoritos': typeof FavoritosRoute
+  '/inversionistas': typeof InversionistasRouteWithChildren
   '/propiedad/$id': typeof PropiedadIdRoute
   '/api/v1/health': typeof ApiV1HealthRoute
+  '/api/v1/investment-opportunities': typeof ApiV1InvestmentOpportunitiesRouteWithChildren
   '/api/v1/leads': typeof ApiV1LeadsRoute
   '/api/v1/properties': typeof ApiV1PropertiesRouteWithChildren
+  '/inversionistas/propiedad/$id': typeof InversionistasPropiedadIdRoute
+  '/api/v1/investment-opportunities/$id': typeof ApiV1InvestmentOpportunitiesIdRoute
   '/api/v1/properties/$id': typeof ApiV1PropertiesIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/colaboradores': typeof ColaboradoresRoute
   '/contacto': typeof ContactoRoute
   '/favoritos': typeof FavoritosRoute
+  '/inversionistas': typeof InversionistasRouteWithChildren
   '/propiedad/$id': typeof PropiedadIdRoute
   '/api/v1/health': typeof ApiV1HealthRoute
+  '/api/v1/investment-opportunities': typeof ApiV1InvestmentOpportunitiesRouteWithChildren
   '/api/v1/leads': typeof ApiV1LeadsRoute
   '/api/v1/properties': typeof ApiV1PropertiesRouteWithChildren
+  '/inversionistas/propiedad/$id': typeof InversionistasPropiedadIdRoute
+  '/api/v1/investment-opportunities/$id': typeof ApiV1InvestmentOpportunitiesIdRoute
   '/api/v1/properties/$id': typeof ApiV1PropertiesIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/colaboradores': typeof ColaboradoresRoute
   '/contacto': typeof ContactoRoute
   '/favoritos': typeof FavoritosRoute
+  '/inversionistas': typeof InversionistasRouteWithChildren
   '/propiedad/$id': typeof PropiedadIdRoute
   '/api/v1/health': typeof ApiV1HealthRoute
+  '/api/v1/investment-opportunities': typeof ApiV1InvestmentOpportunitiesRouteWithChildren
   '/api/v1/leads': typeof ApiV1LeadsRoute
   '/api/v1/properties': typeof ApiV1PropertiesRouteWithChildren
+  '/inversionistas/propiedad/$id': typeof InversionistasPropiedadIdRoute
+  '/api/v1/investment-opportunities/$id': typeof ApiV1InvestmentOpportunitiesIdRoute
   '/api/v1/properties/$id': typeof ApiV1PropertiesIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/colaboradores'
     | '/contacto'
     | '/favoritos'
+    | '/inversionistas'
     | '/propiedad/$id'
     | '/api/v1/health'
+    | '/api/v1/investment-opportunities'
     | '/api/v1/leads'
     | '/api/v1/properties'
+    | '/inversionistas/propiedad/$id'
+    | '/api/v1/investment-opportunities/$id'
     | '/api/v1/properties/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/colaboradores'
     | '/contacto'
     | '/favoritos'
+    | '/inversionistas'
     | '/propiedad/$id'
     | '/api/v1/health'
+    | '/api/v1/investment-opportunities'
     | '/api/v1/leads'
     | '/api/v1/properties'
+    | '/inversionistas/propiedad/$id'
+    | '/api/v1/investment-opportunities/$id'
     | '/api/v1/properties/$id'
   id:
     | '__root__'
     | '/'
+    | '/colaboradores'
     | '/contacto'
     | '/favoritos'
+    | '/inversionistas'
     | '/propiedad/$id'
     | '/api/v1/health'
+    | '/api/v1/investment-opportunities'
     | '/api/v1/leads'
     | '/api/v1/properties'
+    | '/inversionistas/propiedad/$id'
+    | '/api/v1/investment-opportunities/$id'
     | '/api/v1/properties/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ColaboradoresRoute: typeof ColaboradoresRoute
   ContactoRoute: typeof ContactoRoute
   FavoritosRoute: typeof FavoritosRoute
+  InversionistasRoute: typeof InversionistasRouteWithChildren
   PropiedadIdRoute: typeof PropiedadIdRoute
   ApiV1HealthRoute: typeof ApiV1HealthRoute
+  ApiV1InvestmentOpportunitiesRoute: typeof ApiV1InvestmentOpportunitiesRouteWithChildren
   ApiV1LeadsRoute: typeof ApiV1LeadsRoute
   ApiV1PropertiesRoute: typeof ApiV1PropertiesRouteWithChildren
 }
@@ -140,6 +206,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/colaboradores': {
+      id: '/colaboradores'
+      path: '/colaboradores'
+      fullPath: '/colaboradores'
+      preLoaderRoute: typeof ColaboradoresRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contacto': {
@@ -156,6 +229,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FavoritosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/inversionistas': {
+      id: '/inversionistas'
+      path: '/inversionistas'
+      fullPath: '/inversionistas'
+      preLoaderRoute: typeof InversionistasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/propiedad/$id': {
       id: '/propiedad/$id'
       path: '/propiedad/$id'
@@ -168,6 +248,13 @@ declare module '@tanstack/react-router' {
       path: '/api/v1/health'
       fullPath: '/api/v1/health'
       preLoaderRoute: typeof ApiV1HealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/investment-opportunities': {
+      id: '/api/v1/investment-opportunities'
+      path: '/api/v1/investment-opportunities'
+      fullPath: '/api/v1/investment-opportunities'
+      preLoaderRoute: typeof ApiV1InvestmentOpportunitiesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/v1/leads': {
@@ -184,6 +271,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1PropertiesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/inversionistas/propiedad/$id': {
+      id: '/inversionistas/propiedad/$id'
+      path: '/propiedad/$id'
+      fullPath: '/inversionistas/propiedad/$id'
+      preLoaderRoute: typeof InversionistasPropiedadIdRouteImport
+      parentRoute: typeof InversionistasRoute
+    }
+    '/api/v1/investment-opportunities/$id': {
+      id: '/api/v1/investment-opportunities/$id'
+      path: '/$id'
+      fullPath: '/api/v1/investment-opportunities/$id'
+      preLoaderRoute: typeof ApiV1InvestmentOpportunitiesIdRouteImport
+      parentRoute: typeof ApiV1InvestmentOpportunitiesRoute
+    }
     '/api/v1/properties/$id': {
       id: '/api/v1/properties/$id'
       path: '/$id'
@@ -193,6 +294,32 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface InversionistasRouteChildren {
+  InversionistasPropiedadIdRoute: typeof InversionistasPropiedadIdRoute
+}
+
+const InversionistasRouteChildren: InversionistasRouteChildren = {
+  InversionistasPropiedadIdRoute: InversionistasPropiedadIdRoute,
+}
+
+const InversionistasRouteWithChildren = InversionistasRoute._addFileChildren(
+  InversionistasRouteChildren,
+)
+
+interface ApiV1InvestmentOpportunitiesRouteChildren {
+  ApiV1InvestmentOpportunitiesIdRoute: typeof ApiV1InvestmentOpportunitiesIdRoute
+}
+
+const ApiV1InvestmentOpportunitiesRouteChildren: ApiV1InvestmentOpportunitiesRouteChildren =
+  {
+    ApiV1InvestmentOpportunitiesIdRoute: ApiV1InvestmentOpportunitiesIdRoute,
+  }
+
+const ApiV1InvestmentOpportunitiesRouteWithChildren =
+  ApiV1InvestmentOpportunitiesRoute._addFileChildren(
+    ApiV1InvestmentOpportunitiesRouteChildren,
+  )
 
 interface ApiV1PropertiesRouteChildren {
   ApiV1PropertiesIdRoute: typeof ApiV1PropertiesIdRoute
@@ -208,10 +335,14 @@ const ApiV1PropertiesRouteWithChildren = ApiV1PropertiesRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ColaboradoresRoute: ColaboradoresRoute,
   ContactoRoute: ContactoRoute,
   FavoritosRoute: FavoritosRoute,
+  InversionistasRoute: InversionistasRouteWithChildren,
   PropiedadIdRoute: PropiedadIdRoute,
   ApiV1HealthRoute: ApiV1HealthRoute,
+  ApiV1InvestmentOpportunitiesRoute:
+    ApiV1InvestmentOpportunitiesRouteWithChildren,
   ApiV1LeadsRoute: ApiV1LeadsRoute,
   ApiV1PropertiesRoute: ApiV1PropertiesRouteWithChildren,
 }

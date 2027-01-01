@@ -1,10 +1,7 @@
-import { serverEnv } from "@/lib/integrations/env";
-import { isWorkspacePreview } from "@/lib/env.server";
-
-export const PREVIEW_API_KEY = "upbrick_preview_key";
+import { serverEnv } from "../integrations/env.ts";
 
 export function configuredApiKey() {
-  return serverEnv("UPBRICK_API_KEY") ?? (isWorkspacePreview() ? PREVIEW_API_KEY : undefined);
+  return serverEnv("UPBRICK_API_KEY");
 }
 
 export function corsHeaders() {

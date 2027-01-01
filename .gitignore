@@ -1,14 +1,26 @@
 node_modules/
 .vercel/
+**/node_modules/
+
+# Build and test output
+dist/
+.output/
+coverage/
+playwright-report/
+test-results/
 .tanstack/
-.grok/
-.node_modules.lock
-.project_id
-artifacts/
-attachments/
-screenshots/*
-!screenshots/.gitkeep
+# Local environment and runtime state
 .env
 .env.*
 !.env.example
-npm-debug.log*
+.project_id
+.node_modules.lock
+.app-startup.log
+/AGENTS.md
+/{}
+
+# Local drafts, generated assets, and auxiliary workspace
+/artifacts/
+/attachments/
+/exports/
+/screenshots/

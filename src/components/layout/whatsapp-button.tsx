@@ -1,4 +1,5 @@
 import { DEFAULT_WHATSAPP_MESSAGE, STUDIO, whatsappHref } from "@/lib/contact";
+import { trackEvent } from "@/lib/analytics";
 
 export function WhatsAppButton({
   href,
@@ -15,6 +16,7 @@ export function WhatsAppButton({
       target="_blank"
       rel="noreferrer"
       className={className}
+      onClick={() => trackEvent("whatsapp_click", { destination: href ? "property" : "general" })}
     >
       <WhatsAppIcon className="size-4" />
       {label}
@@ -30,6 +32,7 @@ export function WhatsAppFab() {
       rel="noreferrer"
       aria-label={`WhatsApp ${STUDIO.whatsapp.display}`}
       className="fixed right-4 bottom-24 z-50 flex size-14 items-center justify-center rounded-full bg-gold text-ink shadow-border-hover transition-transform duration-fast ease-out hover:scale-105"
+      onClick={() => trackEvent("whatsapp_click", { destination: "floating" })}
     >
       <WhatsAppIcon className="size-7" />
     </a>

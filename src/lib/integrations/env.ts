@@ -12,5 +12,6 @@ export function integrationFlags() {
     netlify: Boolean(serverEnv("NETLIFY_AUTH_TOKEN") || serverEnv("NETLIFY_ACCESS_TOKEN")),
     groq: Boolean(serverEnv("GROQ_API_KEY")),
     maps: Boolean(serverEnv("GOOGLE_MAPS_API_KEY")),
+    n8n: Boolean(serverEnv("N8N_WEBHOOK_URL")),
   };
 }

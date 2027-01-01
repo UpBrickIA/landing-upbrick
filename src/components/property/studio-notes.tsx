@@ -3,18 +3,24 @@ import { toast } from "sonner";
 import { analyzeProperty } from "@/lib/analyze-property";
 import type { Property, PropertyAnalysis } from "@/lib/properties";
 import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/lib/i18n";
+import { propertyCopyEnglish } from "@/lib/property-copy-en";
 
 export function StudioNotes({ property }: { property: Property }) {
+  const { language, tx } = useLanguage();
   const [notes, setNotes] = useState<PropertyAnalysis>(property.analysis);
   const [source, setSource] = useState<"studio" | "groq">("studio");
   const [pending, setPending] = useState(false);
+  const englishAnalysis = propertyCopyEnglish[property.id]?.analysis;
+  const visibleNotes =
+    source === "studio" && language === "en" && englishAnalysis ? englishAnalysis : notes;
 
   async function requestGroq() {
     setPending(true);
     try {
       const result = await analyzeProperty({ data: { id: property.id } });
       if (!result.ok) {
-        toast("No se pudo leer la ficha");
+        toast(tx("No se pudo leer la ficha", "Could not load the property notes"));
         return;
       }
       setNotes({
@@ -23,14 +29,17 @@ export function StudioNotes({ property }: { property: Property }) {
       });
       setSource(result.analysis.source);
       if (result.analysis.source === "studio") {
-        toast("Groq aún no está conectado", {
-          description: "Se muestran las notas del estudio. El MCP queda listo para más adelante.",
+        toast(tx("Groq aún no está conectado", "Groq is not connected yet"), {
+          description: tx(
+            "Se muestran las notas del estudio. El MCP queda listo para más adelante.",
+            "Showing the studio notes for now. The connector is ready for later.",
+          ),
         });
       } else {
-        toast("Lectura Groq lista");
+        toast(tx("Lectura Groq lista", "Groq analysis ready"));
       }
     } catch {
-      toast("No se pudo pedir la lectura");
+      toast(tx("No se pudo pedir la lectura", "Could not request the analysis"));
     } finally {
       setPending(false);
     }
@@ -39,12 +48,14 @@ export function StudioNotes({ property }: { property: Property }) {
   return (
     <div className="mt-12 rounded-xl border border-line bg-surface p-6">
       <p className="text-xs tracking-brand uppercase text-gold">
-        {source === "groq" ? "Lectura Groq" : "Notas del estudio"}
+        {source === "groq"
+          ? tx("Lectura Groq", "Groq analysis")
+          : tx("Notas del estudio", "Studio notes")}
       </p>
-      <h2 className="mt-2 font-display text-section">Comentario breve</h2>
-      <p className="mt-4 text-sm leading-relaxed text-muted">{notes.summary}</p>
+      <h2 className="mt-2 font-display text-section">{tx("Comentario breve", "A brief note")}</h2>
+      <p className="mt-4 text-sm leading-relaxed text-muted">{visibleNotes.summary}</p>
       <ul className="mt-5 grid gap-3">
-        {notes.comments.map((item) => (
+        {visibleNotes.comments.map((item) => (
           <li key={item} className="flex gap-3 text-sm text-paper/90">
             <span className="mt-2 size-1.5 shrink-0 rounded-full bg-gold" />
             {item}
@@ -58,7 +69,7 @@ export function StudioNotes({ property }: { property: Property }) {
         disabled={pending}
         onClick={requestGroq}
       >
-        {pending ? "Leyendo…" : "Pedir lectura Groq"}
+        {pending ? tx("Leyendo…", "Analysing…") : tx("Pedir lectura Groq", "Request Groq analysis")}
       </Button>
     </div>
   );

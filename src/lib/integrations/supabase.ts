@@ -2,7 +2,7 @@ import { serverEnv } from "./env";
 
 /**
  * Supabase adapter — ready, unused until SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY exist.
- * MCP config lives in /mcp.json (disabled). Do not call this from the UI yet.
+ * Keep service-role requests server-side; never call this from the UI.
  */
 export function supabaseConfigured() {
   return Boolean(serverEnv("SUPABASE_URL") && serverEnv("SUPABASE_SERVICE_ROLE_KEY"));
