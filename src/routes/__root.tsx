@@ -1,14 +1,15 @@
-import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
+import { createRootRoute, HeadContent, Link, Outlet, Scripts } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { Toaster } from "sonner";
 import { SiteShell } from "@/components/layout/site-shell";
 import appCss from "../styles.css?url";
 import { initAnalytics } from "@/lib/analytics";
-import { LanguageProvider } from "@/lib/i18n";
+import { LanguageProvider, useLanguage } from "@/lib/i18n";
 
 const APP_NAME = "UpBrick";
 
 export const Route = createRootRoute({
+  notFoundComponent: NotFound,
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -55,4 +56,28 @@ function AnalyticsBootstrap() {
     initAnalytics();
   }, []);
   return null;
+}
+
+function NotFound() {
+  const { tx } = useLanguage();
+  return (
+    <div className="mx-auto max-w-xl px-4 py-24 text-center">
+      <p className="text-xs tracking-brand uppercase text-gold">404</p>
+      <h1 className="mt-3 font-display text-title">
+        {tx("Página no encontrada", "Page not found")}
+      </h1>
+      <p className="mt-3 text-sm text-muted">
+        {tx(
+          "La página que buscas no existe o ha cambiado de lugar.",
+          "The page you are looking for does not exist or has moved.",
+        )}
+      </p>
+      <Link
+        to="/"
+        className="mt-8 inline-flex min-h-11 items-center gap-2 bg-gold px-5 text-xs tracking-brand uppercase text-ink"
+      >
+        {tx("Volver a la colección", "Back to the collection")}
+      </Link>
+    </div>
+  );
 }
