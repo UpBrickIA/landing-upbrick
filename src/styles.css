@@ -1,0 +1,224 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap");
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --color-ink: #070707;
+  --color-surface: #111110;
+  --color-surface-2: #1a1916;
+  --color-paper: #f4efe6;
+  --color-gold: #cfad76;
+  --color-gold-deep: #bc9f70;
+  --color-muted: #8c8578;
+  --color-line: #2c281e;
+  --color-danger: #c45c4a;
+
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+
+  --text-display: clamp(2.5rem, 1.2rem + 5vw, 5.5rem);
+  --text-title: clamp(1.75rem, 1.1rem + 2.2vw, 3.25rem);
+  --text-section: clamp(1.35rem, 1rem + 1.2vw, 2rem);
+
+  --tracking-brand: 0.32em;
+  --tracking-display: -0.03em;
+
+  --shadow-border: 0 0 0 1px rgb(207 173 118 / 0.18);
+  --shadow-border-hover: 0 0 0 1px rgb(207 173 118 / 0.38);
+
+  --aspect-cinema: 21 / 9;
+  --min-height-hero: calc(100dvh - 4rem);
+  --height-map: 22rem;
+  --height-map-sticky: calc(100dvh - 7rem);
+  --min-height-map: 22rem;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-micro: 80ms;
+  --duration-quick: 150ms;
+  --duration-fast: 250ms;
+  --duration-slow: 400ms;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  body {
+    min-height: 100dvh;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    font-family: var(--font-display);
+    letter-spacing: var(--tracking-display);
+    line-height: 1.15;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  select {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%23cfad76' d='M1 1l5 5 5-5'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.upbrick-map.leaflet-container {
+  background: var(--color-ink);
+  font-family: var(--font-sans);
+  z-index: 0;
+}
+
+.upbrick-map .leaflet-control-attribution {
+  background: rgb(7 7 7 / 0.75);
+  color: var(--color-muted);
+  font-size: 0.65rem;
+}
+
+.upbrick-map .leaflet-control-attribution a {
+  color: var(--color-gold);
+}
+
+.upbrick-map .leaflet-bar a {
+  background: var(--color-surface);
+  color: var(--color-gold);
+  border-bottom-color: var(--color-line);
+  width: 2.75rem;
+  height: 2.75rem;
+  line-height: 2.75rem;
+}
+
+.upbrick-map .leaflet-bar a:hover {
+  background: var(--color-surface-2);
+  color: var(--color-paper);
+}
+
+.upbrick-map .leaflet-bar a.leaflet-disabled {
+  color: var(--color-muted);
+}
+
+.upbrick-pin {
+  background: transparent;
+  border: 0;
+}
+
+.upbrick-pin-dot {
+  display: block;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin: 0.375rem auto 0;
+  border-radius: 999px;
+  background: var(--color-gold);
+  border: 2px solid var(--color-ink);
+  box-shadow: 0 0 0 6px rgb(207 173 118 / 0.22);
+}
+
+.upbrick-pin.is-active .upbrick-pin-dot {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 8px rgb(207 173 118 / 0.4);
+}
+
+.upbrick-map .leaflet-popup-content-wrapper {
+  background: var(--color-surface);
+  color: var(--color-paper);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-border);
+  padding: 0;
+}
+
+.upbrick-map .leaflet-popup-tip {
+  background: var(--color-surface);
+}
+
+.upbrick-map .leaflet-popup-content {
+  margin: 0;
+  width: 15.5rem;
+}
+
+.upbrick-map .leaflet-popup-close-button {
+  color: var(--color-gold) !important;
+  top: 0.35rem !important;
+  right: 0.4rem !important;
+}
+
+.upbrick-popup img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0.75rem 0.75rem 0 0;
+}
+
+.upbrick-popup-kicker {
+  margin: 0.75rem 1rem 0;
+  font-size: 0.65rem;
+  letter-spacing: var(--tracking-brand);
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.upbrick-popup-name {
+  margin: 0.35rem 1rem 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--color-paper);
+}
+
+.upbrick-popup-price {
+  margin: 0.25rem 1rem 0;
+  font-size: 0.85rem;
+  color: var(--color-gold);
+}
+
+.upbrick-popup-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  margin: 0.5rem 1rem 0.75rem;
+  font-size: 0.7rem;
+  letter-spacing: var(--tracking-brand);
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.upbrick-popup-link:hover {
+  color: var(--color-paper);
+}

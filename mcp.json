@@ -1,0 +1,43 @@
+{
+  "_comment": "MCPs listos, desactivados. Activar más adelante con las claves del entorno. No se usan todavía.",
+  "mcpServers": {
+    "supabase": {
+      "disabled": true,
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supabase/mcp-server-supabase@latest",
+        "--read-only"
+      ],
+      "env": {
+        "SUPABASE_ACCESS_TOKEN": "${SUPABASE_ACCESS_TOKEN}",
+        "SUPABASE_PROJECT_REF": "${SUPABASE_PROJECT_REF}"
+      }
+    },
+    "netlify": {
+      "disabled": true,
+      "command": "npx",
+      "args": ["-y", "@netlify/mcp"],
+      "env": {
+        "NETLIFY_ACCESS_TOKEN": "${NETLIFY_ACCESS_TOKEN}"
+      }
+    },
+    "groq": {
+      "disabled": true,
+      "command": "npx",
+      "args": ["-y", "@groq/mcp-server"],
+      "env": {
+        "GROQ_API_KEY": "${GROQ_API_KEY}",
+        "GROQ_DEFAULT_MODEL": "openai/gpt-oss-120b"
+      }
+    },
+    "maps": {
+      "disabled": true,
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-google-maps"],
+      "env": {
+        "GOOGLE_MAPS_API_KEY": "${GOOGLE_MAPS_API_KEY}"
+      }
+    }
+  }
+}

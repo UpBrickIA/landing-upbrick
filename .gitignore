@@ -1,0 +1,14 @@
+node_modules/
+.vercel/
+.tanstack/
+.grok/
+.node_modules.lock
+.project_id
+artifacts/
+attachments/
+screenshots/*
+!screenshots/.gitkeep
+.env
+.env.*
+!.env.example
+npm-debug.log*
